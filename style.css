@@ -1,0 +1,934 @@
+/* ==========================================================================
+   Pinterest Clone - Modern Design System & Styles
+   ========================================================================== */
+
+:root {
+  /* Common Palette */
+  --pinterest-red: #e60023;
+  --pinterest-red-hover: #ad081b;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --transition-speed: 0.2s;
+
+  /* Default Light Theme Variables */
+  --bg-color: #ffffff;
+  --card-bg: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --text-main: #111111;
+  --text-muted: #5f5f5f;
+  --input-bg: #e9e9e9;
+  --input-hover: #e1e1e1;
+  --input-focus: #ffffff;
+  --pill-bg: #e9e9e9;
+  --pill-hover: #dadada;
+  --pill-active-bg: #111111;
+  --pill-active-text: #ffffff;
+  --pin-overlay: rgba(0, 0, 0, 0.35);
+  --icon-hover-bg: #f0f0f0;
+  --border-subtle: #e4e4e4;
+  --modal-bg: #ffffff;
+  --modal-backdrop: rgba(0, 0, 0, 0.65);
+  --comment-bg: #f8f8f8;
+  --heart-liked: #e60023;
+  --badge-bg: rgba(255, 255, 255, 0.9);
+
+  /* Modern Web Platform Standard */
+  color-scheme: light;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --nav-bg: rgba(18, 18, 18, 0.92);
+  --text-main: #f5f5f5;
+  --text-muted: #a0a0a0;
+  --input-bg: #272727;
+  --input-hover: #333333;
+  --input-focus: #1f1f1f;
+  --pill-bg: #262626;
+  --pill-hover: #333333;
+  --pill-active-bg: #f5f5f5;
+  --pill-active-text: #111111;
+  --pin-overlay: rgba(0, 0, 0, 0.5);
+  --icon-hover-bg: #272727;
+  --border-subtle: #2a2a2a;
+  --modal-bg: #1e1e1e;
+  --modal-backdrop: rgba(0, 0, 0, 0.8);
+  --comment-bg: #262626;
+  --heart-liked: #ff334b;
+  --badge-bg: rgba(30, 30, 30, 0.9);
+
+  color-scheme: dark;
+}
+
+/* System preferences fallback */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --nav-bg: rgba(18, 18, 18, 0.92);
+    --text-main: #f5f5f5;
+    --text-muted: #a0a0a0;
+    --input-bg: #272727;
+    --input-hover: #333333;
+    --input-focus: #1f1f1f;
+    --pill-bg: #262626;
+    --pill-hover: #333333;
+    --pill-active-bg: #f5f5f5;
+    --pill-active-text: #111111;
+    --pin-overlay: rgba(0, 0, 0, 0.5);
+    --icon-hover-bg: #272727;
+    --border-subtle: #2a2a2a;
+    --modal-bg: #1e1e1e;
+    --modal-backdrop: rgba(0, 0, 0, 0.8);
+    --comment-bg: #262626;
+    --heart-liked: #ff334b;
+    --badge-bg: rgba(30, 30, 30, 0.9);
+
+    color-scheme: dark;
+  }
+}
+
+/* Global Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.4;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================================================
+   Header / Navbar
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transition: background-color var(--transition-speed) ease;
+  text-decoration: none;
+}
+.logo-btn:hover {
+  background-color: var(--icon-hover-bg);
+}
+
+.nav-tab {
+  padding: 12px 18px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+
+.nav-tab:hover {
+  background-color: var(--icon-hover-bg);
+}
+
+.nav-tab.active {
+  background-color: var(--text-main);
+  color: var(--bg-color);
+}
+
+/* Search Bar */
+.nav-search {
+  position: relative;
+  flex: 1;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-search .search-icon {
+  position: absolute;
+  left: 16px;
+  fill: var(--text-muted);
+  pointer-events: none;
+  transition: fill var(--transition-speed);
+}
+
+.nav-search input {
+  width: 100%;
+  padding: 14px 44px 14px 46px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: all var(--transition-speed) ease;
+}
+
+.nav-search input:hover {
+  background-color: var(--input-hover);
+}
+
+.nav-search input:focus {
+  background-color: var(--input-focus);
+  border-color: rgba(0, 102, 204, 0.4);
+  box-shadow: 0 0 0 4px rgba(0, 132, 255, 0.15);
+}
+
+.nav-search .clear-btn {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+}
+.nav-search .clear-btn:hover {
+  color: var(--text-main);
+}
+
+/* Nav Right Controls */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color var(--transition-speed) ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--icon-hover-bg);
+  transform: scale(1.05);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Theme Toggle button icon visibility */
+.theme-toggle .light-icon {
+  display: flex;
+}
+.theme-toggle .dark-icon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .light-icon {
+  display: none;
+}
+[data-theme="dark"] .theme-toggle .dark-icon {
+  display: flex;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  margin-left: 4px;
+  border: 2px solid transparent;
+  transition: border-color var(--transition-speed) ease;
+}
+.user-avatar:hover {
+  border-color: var(--pinterest-red);
+}
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Category Filter Bar
+   ========================================================================== */
+.categories-bar {
+  padding: 8px 24px 16px 24px;
+  background-color: var(--bg-color);
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+}
+.categories-bar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.categories-scroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+}
+
+.category-pill {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--pill-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.category-pill:hover {
+  background-color: var(--pill-hover);
+  transform: translateY(-1px);
+}
+
+.category-pill.active {
+  background-color: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+   Main Pinterest Masonry Grid
+   ========================================================================== */
+.main-container {
+  max-width: 1780px;
+  margin: 0 auto;
+  padding: 10px 24px 60px 24px;
+}
+
+.pins-grid {
+  column-count: 5;
+  column-gap: 16px;
+}
+
+/* Responsive Masonry columns */
+@media (max-width: 1500px) {
+  .pins-grid { column-count: 4; }
+}
+@media (max-width: 1100px) {
+  .pins-grid { column-count: 3; }
+}
+@media (max-width: 768px) {
+  .pins-grid { column-count: 2; column-gap: 12px; }
+  .navbar { padding: 10px 12px; }
+  .categories-bar { padding: 4px 12px 12px 12px; }
+}
+@media (max-width: 480px) {
+  .nav-tab, .nav-right button:not(.theme-toggle) { display: none; }
+}
+
+/* Individual Pin Card */
+.pin-card {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.pin-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--border-subtle);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pin-image-wrapper img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+/* Pin Hover Overlay */
+.pin-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--pin-overlay);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+.pin-card:hover .pin-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pin-card:hover .pin-image-wrapper img {
+  transform: scale(1.02);
+}
+
+.overlay-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-btn {
+  background-color: var(--pinterest-red);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.save-btn:hover {
+  background-color: var(--pinterest-red-hover);
+  transform: scale(1.04);
+}
+
+.overlay-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overlay-actions-left,
+.overlay-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.overlay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.overlay-btn:hover {
+  background-color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* Interactive Like Button in Card */
+.pin-like-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #111111;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.pin-like-btn:hover {
+  background-color: #ffffff;
+  transform: scale(1.05);
+}
+
+.pin-like-btn.liked {
+  background-color: #ffeef0;
+  color: var(--heart-liked);
+}
+
+.pin-like-btn.liked .heart-icon {
+  fill: var(--heart-liked);
+  stroke: var(--heart-liked);
+  animation: heartPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.heart-icon {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: fill 0.2s ease, stroke 0.2s ease, transform 0.2s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* Pin Meta Info (Under Image) */
+.pin-meta {
+  padding: 8px 4px 0 4px;
+}
+
+.pin-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.3;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pin-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.author-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-name {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Empty / No Results State
+   ========================================================================== */
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.no-results svg {
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+.no-results h3 {
+  font-size: 20px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+.no-results p {
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+.reset-filter-btn {
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pinterest-red);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.reset-filter-btn:hover {
+  background-color: var(--pinterest-red-hover);
+}
+
+/* ==========================================================================
+   Pin Detail Modal (<dialog>)
+   ========================================================================== */
+dialog.pin-modal {
+  border: none;
+  border-radius: 32px;
+  padding: 0;
+  margin: auto;
+  max-width: 950px;
+  width: 90vw;
+  max-height: 90vh;
+  background-color: var(--modal-bg);
+  color: var(--text-main);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  outline: none;
+}
+
+dialog.pin-modal::backdrop {
+  background-color: var(--modal-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #111;
+  font-size: 28px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+
+.close-modal-btn:hover {
+  background-color: #fff;
+  transform: scale(1.08);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: row;
+  max-height: 85vh;
+  overflow: hidden;
+}
+
+.modal-image-col {
+  flex: 1.1;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.modal-image-col img {
+  width: 100%;
+  height: 100%;
+  max-height: 85vh;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-info-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 36px;
+  overflow-y: auto;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.action-buttons-group {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--pill-bg);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-btn-secondary:hover {
+  background-color: var(--pill-hover);
+  transform: scale(1.05);
+}
+
+.save-pin-btn {
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--pinterest-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.save-pin-btn:hover {
+  background-color: var(--pinterest-red-hover);
+  transform: scale(1.03);
+}
+
+.modal-category {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--pinterest-red);
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.modal-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.modal-creator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
+}
+
+.creator-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.creator-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.creator-text strong {
+  font-size: 15px;
+}
+
+.creator-text span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.follow-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--pill-bg);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.follow-btn:hover {
+  background-color: var(--pill-hover);
+}
+
+/* Modal Tags */
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tag-badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pill-bg);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Modal Engagement: Likes & Views */
+.modal-engagement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.modal-like-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.modal-like-btn:hover {
+  background-color: var(--pill-bg);
+  transform: scale(1.03);
+}
+
+.modal-like-btn.liked {
+  border-color: var(--heart-liked);
+  color: var(--heart-liked);
+  background-color: #ffeef0;
+}
+
+.modal-like-btn.liked .heart-icon {
+  fill: var(--heart-liked);
+  stroke: var(--heart-liked);
+  animation: heartPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.views-count {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Comments Section */
+.modal-comments-section h3 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 10px;
+  background-color: var(--comment-bg);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.comment-item img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-item strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.comment-item p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Mobile modal adjustments */
+@media (max-width: 768px) {
+  .modal-body {
+    flex-direction: column;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-image-col img {
+    max-height: 45vh;
+  }
+  .modal-info-col {
+    padding: 20px;
+  }
+}

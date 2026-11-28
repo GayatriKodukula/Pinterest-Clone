@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinterest Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <!-- Pinterest Logo -->
+      <a href="#" class="logo-btn" aria-label="Pinterest Home">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="#e60023">
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 4.99 3.057 9.27 7.437 11.097-.102-.943-.194-2.392.04-3.424.212-.928 1.366-5.787 1.366-5.787s-.349-.697-.349-1.727c0-1.617.938-2.824 2.105-2.824 1 0 1.482.75 1.482 1.649 0 1.006-.64 2.51-.97 3.903-.277 1.168.587 2.122 1.74 2.122 2.088 0 3.693-2.202 3.693-5.38 0-2.812-2.02-4.778-4.908-4.778-3.342 0-5.303 2.507-5.303 5.093 0 1.01.389 2.093.874 2.68.096.116.11.218.082.336-.09.375-.291 1.185-.331 1.35-.052.217-.173.263-.4.157-1.493-.695-2.426-2.876-2.426-4.629 0-3.77 2.739-7.234 7.899-7.234 4.147 0 7.37 2.956 7.37 6.904 0 4.12-2.597 7.437-6.202 7.437-1.211 0-2.35-.63-2.74-1.374l-.746 2.846c-.27 1.037-.998 2.337-1.487 3.13C9.404 23.82 10.68 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+        </svg>
+      </a>
+      <button class="nav-tab active" id="homeTab">Home</button>
+      <button class="nav-tab" id="exploreTab">Explore</button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="nav-search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18">
+        <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.395 1.414-1.414-4.395-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search for flowers, animals, food, architecture..." autocomplete="off">
+      <button id="clearSearchBtn" class="clear-btn" aria-label="Clear search" style="display: none;">&times;</button>
+    </div>
+
+    <!-- Right Controls: Theme Toggle & Profile -->
+    <div class="nav-right">
+      <!-- Dark / Light Theme Toggle -->
+      <button id="themeToggleBtn" class="icon-btn theme-toggle" title="Toggle Dark/Light mode" aria-label="Toggle theme">
+        <span class="theme-icon light-icon">
+          <!-- Sun Icon -->
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0-1.41-1.41l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0-1.41-1.41l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+          </svg>
+        </span>
+        <span class="theme-icon dark-icon">
+          <!-- Moon Icon -->
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12.3 2a10 10 0 0 0-.19 1.4 10 10 0 0 0 11.2 10.9 9 9 0 0 1-8.5 7.7 9 9 0 0 1-9-9 9 9 0 0 1 6.49-8.6z"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Notifications -->
+      <button class="icon-btn" title="Notifications" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M12 24c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 7.36 6 9.92 6 13v5l-2 2v1h16v-1l-2-2z"/>
+        </svg>
+      </button>
+
+      <!-- Messages -->
+      <button class="icon-btn" title="Messages" aria-label="Messages">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M18 2H6c-1.1 0-2 .9-2 2v16l4-4h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+      </button>
+
+      <!-- User Profile Avatar -->
+      <div class="user-avatar" title="Your Account">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="User Profile">
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Filter Pills Bar -->
+  <nav class="categories-bar" id="categoryBar" aria-label="Pin Categories">
+    <div class="categories-scroll" id="categoriesContainer">
+      <!-- Generated via JS -->
+    </div>
+  </nav>
+
+  <!-- Main Content Grid -->
+  <main class="main-container">
+    <div class="pins-grid" id="pinsGrid">
+      <!-- Dynamically generated pins -->
+    </div>
+
+    <!-- Empty State / No Results -->
+    <div class="no-results" id="noResults" style="display: none;">
+      <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+      <h3>No pins found</h3>
+      <p>Try searching for something else or explore a different category.</p>
+      <button class="reset-filter-btn" id="resetFilterBtn">View All Pins</button>
+    </div>
+  </main>
+
+  <!-- Pin Detail Modal (HTML5 Dialog with light-dismiss) -->
+  <dialog id="pinModal" class="pin-modal" closedby="any" aria-label="Pin details">
+    <div class="modal-card">
+      <button class="close-modal-btn" id="closeModalBtn" aria-label="Close dialog">&times;</button>
+      
+      <div class="modal-body">
+        <!-- Modal Left: Full Image -->
+        <div class="modal-image-col">
+          <img id="modalImage" src="" alt="Pin image">
+        </div>
+
+        <!-- Modal Right: Details, Likes, Comments -->
+        <div class="modal-info-col">
+          <div class="modal-header-actions">
+            <div class="action-buttons-group">
+              <button class="icon-btn-secondary" id="modalShareBtn" title="Share Pin">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/>
+                </svg>
+              </button>
+              <button class="icon-btn-secondary" id="modalDownloadBtn" title="Open original image">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                </svg>
+              </button>
+            </div>
+            <button class="save-pin-btn" id="modalSaveBtn">Save</button>
+          </div>
+
+          <div class="modal-content-details">
+            <span class="modal-category" id="modalCategory">Category</span>
+            <h1 class="modal-title" id="modalTitle">Pin Title</h1>
+            <p class="modal-desc" id="modalDesc">Detailed pin description.</p>
+
+            <!-- Creator info -->
+            <div class="modal-creator">
+              <img id="modalCreatorAvatar" src="" alt="Creator avatar" class="creator-avatar">
+              <div class="creator-text">
+                <strong id="modalCreatorName">Creator Name</strong>
+                <span id="modalCreatorHandle">@handle • 12k followers</span>
+              </div>
+              <button class="follow-btn">Follow</button>
+            </div>
+
+            <!-- Tags -->
+            <div class="modal-tags" id="modalTags">
+              <!-- Rendered tags -->
+            </div>
+
+            <!-- Interactive Like Bar in Modal -->
+            <div class="modal-engagement">
+              <button class="like-button modal-like-btn" id="modalLikeBtn">
+                <svg class="heart-icon" viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span id="modalLikeCount">0</span> Likes
+              </button>
+              <span class="views-count">3.4k views</span>
+            </div>
+
+            <!-- Comments Mockup -->
+            <div class="modal-comments-section">
+              <h3>Comments</h3>
+              <div class="comments-list">
+                <div class="comment-item">
+                  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=60&q=80" alt="Avatar">
+                  <div>
+                    <strong>Alex Rivers</strong>
+                    <p>Absolutely stunning composition! Where was this taken?</p>
+                  </div>
+                </div>
+                <div class="comment-item">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=60&q=80" alt="Avatar">
+                  <div>
+                    <strong>Elena Rostova</strong>
+                    <p>Love the palette and textures. Saving this to my moodboard immediately.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
